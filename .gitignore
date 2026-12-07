@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+*.log
+postgres_data/
+redis_data/
+.pytest_cache/
+.coverage
+htmlcov/
+*.exe
+build_tmp/

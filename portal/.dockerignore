@@ -1,0 +1,30 @@
+# Git & Versiyon Kontrolü
+.git
+.gitignore
+.github
+
+# Python Sanal Ortamlar ve Önbellekler
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ortam Değişkenleri ve Hassas Anahtarlar
+.env
+.env.*
+!.env.example
+
+# IDE, İşletim Sistemi ve Dokümantasyon Dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.md
+*.log
+postgres_data/
+redis_data/

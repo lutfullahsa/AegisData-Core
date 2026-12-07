@@ -1,0 +1,119 @@
+version: "3.9"
+
+x-hardened-service: &hardened-service
+  restart: unless-stopped
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  networks:
+    - aegis_internal
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  autoheal_service:
+    <<: *hardened-service
+    build:
+      context: ./services/autoheal
+    container_name: aegis_autoheal
+    volumes:
+      - ./services/autoheal:/app:ro
+    environment:
+      DATABASE_URL: postgresql://role_autoheal:autoheal_isolated_pass_2026@postgres:5432/${POSTGRES_DB}?options=-csearch_path%3Dschema_autoheal
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      REDIS_PREFIX: "autoheal:"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+
+  schemaforge_service:
+    <<: *hardened-service
+    build:
+      context: ./services/schemaforge
+    container_name: aegis_schemaforge
+    volumes:
+      - ./services/schemaforge:/app:ro
+    environment:
+      DATABASE_URL: postgresql://role_schemaforge:schemaforge_isolated_pass_2026@postgres:5432/${POSTGRES_DB}?options=-csearch_path%3Dschema_schemaforge
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      REDIS_PREFIX: "schemaforge:"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    deploy:
+      resources:
+        limits:
+          memory: 320M
+
+  guardsql_service:
+    <<: *hardened-service
+    build:
+      context: ./services/guardsql
+    container_name: aegis_guardsql
+    volumes:
+      - ./services/guardsql:/app:ro
+    environment:
+      DATABASE_URL: postgresql://role_guardsql:guardsql_isolated_pass_2026@postgres:5432/${POSTGRES_DB}?options=-csearch_path%3Dschema_guardsql
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      REDIS_PREFIX: "guardsql:"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    deploy:
+      resources:
+        limits:
+          memory: 320M
+
+  agentgate_service:
+    <<: *hardened-service
+    build:
+      context: ./services/agentgate
+    container_name: aegis_agentgate
+    volumes:
+      - ./services/agentgate:/app:ro
+    environment:
+      DATABASE_URL: postgresql://role_agentgate:agentgate_isolated_pass_2026@postgres:5432/${POSTGRES_DB}?options=-csearch_path%3Dschema_agentgate
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      REDIS_PREFIX: "agentgate:"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  finops_service:
+    <<: *hardened-service
+    build:
+      context: ./services/finops
+    container_name: aegis_finops
+    volumes:
+      - ./services/finops:/app:ro
+    environment:
+      DATABASE_URL: postgresql://role_finops:finops_isolated_pass_2026@postgres:5432/${POSTGRES_DB}?options=-csearch_path%3Dschema_finops
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      REDIS_PREFIX: "finops:"
+    command: ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  agent365_service:
+    <<: *hardened-service
+    build:
+      context: ./services/agent365
+    container_name: aegis_agent365
+    volumes:
+      - ./services/agent365:/app:ro
+    environment:
+      DATABASE_URL: postgresql://role_agent365:agent365_isolated_pass_2026@postgres:5432/${POSTGRES_DB}?options=-csearch_path%3Dschema_agent365
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      REDIS_PREFIX: "agent365:"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    deploy:
+      resources:
+        limits:
+          memory: 256M
