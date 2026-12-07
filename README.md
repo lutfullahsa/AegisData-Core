@@ -17,6 +17,9 @@
 
 ### 📌 Executive Overview
 
+> **Core Value Proposition:** Instead of deploying and managing 6 separate data and AI automation tools across fragmented servers, **AegisData-Core** serves as a unified command center—running the entire suite on a single server with **65% lower infrastructure costs**, unified single-pane observability, and Zero-Trust defense against external threats.
+
+
 **AegisData-Core** is a production-ready, multi-tenant **Enterprise Umbrella Architecture** that unifies **6 specialized SQL, Data Engineering, AI Security, and FinOps microservices** onto a single hardened server without modifying a single line of upstream repository code.
 
 Instead of deploying 6 separate frontends, databases, and exposed ports—which wastes cloud RAM and expands the attack surface—**AegisData-Core** consolidates everything behind a **Zero-Trust Nginx Reverse Proxy**, an isolated internal Docker network (`aegis_internal`), schema-isolated **PostgreSQL 16** roles, shared **Redis 7** caching, and a single bilingual **Streamlit Control Plane**.
@@ -102,6 +105,9 @@ flowchart TB
 ## 🇹🇷 Türkçe Dokümantasyon
 
 ### 📌 Yönetici Özeti
+
+> **Temel Değer Önerisi:** 6 farklı veri ve yapay zeka otomasyon aracını ayrı ayrı kurup yönetmek yerine; hepsini tek sunucuda **%65 daha az sunucu maliyetiyle** çalıştıran, tek ekrandan izleyen ve dış saldırılara karşı zırhlayan ana komuta merkezi.
+
 
 **AegisData-Core**, **6 ayrı SQL, Veri Mühendisliği, Yapay Zeka Güvenliği ve FinOps mikroservisini** mevcut depoların kaynak koduna tek bir satır bile dokunmadan tek bir güvenli sunucuda birleştiren, çok kiracılı (**Multi-Tenant**) kurumsal bir **Çatı Mimarisi (Umbrella Platform)** çözümüdür.
 
