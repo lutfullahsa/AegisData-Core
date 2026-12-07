@@ -97,19 +97,25 @@ def check_infrastructure():
     conn = None
     try:
         conn = get_db_connection()
-        with conn.cursor() as cur:
-            cur.execute("SELECT COUNT(*) FROM core.tenants WHERE is_active = TRUE;")
-            row_tenants = cur.fetchone()
-            tenant_count = row_tenants[0] if row_tenants else 0
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM core.tenants WHERE is_active = TRUE;")
+        row_tenants = cur.fetchone()
+        tenant_count = row_tenants[0] if row_tenants else 0
 
-            cur.execute("SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name LIKE 'schema_%';")
-            row_schemas = cur.fetchone()
-            schemas_count = row_schemas[0] if row_schemas else 0
-    except Exception:
+        cur.execute("SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name LIKE 'schema_%';")
+        row_schemas = cur.fetchone()
+        schemas_count = row_schemas[0] if row_schemas else 0
+        cur.close()
+        db_ok = True
+    except Exception as e:
+        st.sidebar.error(f"DB Error: {e}")
         db_ok = False
     finally:
         if conn is not None:
-            conn.close()
+            try:
+                conn.close()
+            except Exception:
+                pass
 
     try:
         r = redis.Redis(

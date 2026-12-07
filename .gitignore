@@ -12,3 +12,4 @@ redis_data/
 htmlcov/
 *.exe
 build_tmp/
+.vscode/
