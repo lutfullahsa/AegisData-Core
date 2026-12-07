@@ -60,6 +60,16 @@ flowchart TB
 - **Read-Only Container Hardening (`docker-compose.services.yml`):** Upstream repositories are mounted read-only (`:ro`) inside `read_only: true` containers with ephemeral `/tmp` `tmpfs` and `no-new-privileges:true`.
 
 ### 🚀 Quick Start & Git Submodule Setup
+#### Option A: One-Click Automated Launcher (Auto-creates `.env` & Opens Browser)
+- **Cross-Platform (Windows / macOS / Linux):**
+  ```bash
+  python scripts/launcher.py
+  ```
+- **Windows Standalone `.exe` Builder (Double-Click Execution):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts/build_exe.ps1
+  # Double-click AegisData-Core.exe in the root folder
+  ```
 
 1. **Clone the umbrella repository and configure environment variables:**
    ```bash
@@ -115,6 +125,16 @@ flowchart TB
 - **Salt-Okunur Konteyner Zırhı (`docker-compose.services.yml`):** Alt depolar konteynerlere salt-okunur (`:ro`) bağlanır; konteynerler `read_only: true`, geçici `/tmp` `tmpfs` ve `no-new-privileges:true` kurallarıyla çalışır.
 
 ### 🚀 Hızlı Kurulum ve Git Submodule Bağlantısı
+#### Seçenek A: Tek Tıkla Otomatik Başlatıcı (`.env` Dosyasını Otomatik Oluşturur ve Tarayıcıyı Açar)
+- **Tüm İşletim Sistemleri (Windows / macOS / Linux):**
+  ```bash
+  python scripts/launcher.py
+  ```
+- **Windows Bağımsız `.exe` Oluşturucu (Çift Tıklamayla Çalıştırma):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts/build_exe.ps1
+  # Ana klasörde oluşan AegisData-Core.exe dosyasına çift tıklayın
+  ```
 
 1. **Çatı depoyu klonlayın ve ortam değişkenlerini oluşturun:**
    ```bash
