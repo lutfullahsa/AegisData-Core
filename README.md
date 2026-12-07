@@ -63,7 +63,7 @@ flowchart TB
 
 1. **Clone the umbrella repository and configure environment variables:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/lutfullahsa/AegisData-Core
    cd AegisData-Core
    cp .env.example .env
    ```
@@ -118,7 +118,7 @@ flowchart TB
 
 1. **Çatı depoyu klonlayın ve ortam değişkenlerini oluşturun:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/lutfullahsa/AegisData-Core
    cd AegisData-Core
    cp .env.example .env
    ```
